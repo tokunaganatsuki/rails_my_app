@@ -1,11 +1,24 @@
-<% content_for :title, "New post" %>
-
 <h1>New post</h1>
-
-<%= render "form", post: @post %>
-
+ 
+<%= form_with(model: @post) do |form| %>
+  <div>
+    <%# label名はカラムめいと合わせる%>
+    <%= form.label :title, style: "display: block" %>
+    <%= form.text_field :title %>
+  </div>
+ 
+  <div>
+    <%= form.label :body, style: "display: block" %>
+    <%= form.textarea :body %>
+  </div>
+ 
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>
+ 
 <br>
-
+ 
 <div>
   <%= link_to "Back to posts", posts_path %>
 </div>
