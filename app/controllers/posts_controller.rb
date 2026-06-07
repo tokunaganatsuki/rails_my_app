@@ -49,6 +49,7 @@ class PostsController < ApplicationController
  
   private
  
+  # ストロングパラメータ
   def post_params
     params.require(:post).permit(:title, :body)
   end
